@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f4">
+<title>My Favourite Person</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="controls">
+  <button class="ctl" id="musicBtn" aria-pressed="true">Music: On</button>
+  <button class="ctl" id="sfxBtn" aria-pressed="true">Sound: On</button>
+</div>
+
+<main id="stage">
+
+  <!-- Scene 1: the sealed envelope -->
+  <section class="scene active" aria-label="The sealed envelope">
+    <div class="wrap">
+      <p class="kicker rv" style="--d:.4s">A little something for someone special...</p>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+        <div class="env-back"></div>
+        <div class="env-letter"><i></i><i></i><i></i></div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <div class="seal"><span class="half l"></span><span class="half r"></span></div>
+      </div>
+      <button class="btn rv" id="openBtn" style="--d:.9s">Open your surprise</button>
+    </div>
+  </section>
+
+  <!-- Scene 2: the welcome -->
+  <section class="scene" aria-label="The welcome">
+    <div class="wrap">
+      <h1 class="hb" id="hb" aria-label="Happy Birthday!"></h1>
+      <p class="sub">My Favourite Person 🤍</p>
+      <button class="btn appear" id="moreBtn">There's more...</button>
+    </div>
+  </section>
+
+  <!-- Scene 3: the gift reveal -->
+  <section class="scene" aria-label="The gift reveal">
+    <div class="wrap">
+      <div class="gift" id="gift">
+        <div class="burst"></div>
+        <div class="g-box"><i class="rib"></i></div>
+        <div class="g-lid">
+          <i class="rib"></i>
+          <div class="bow"><i class="loop l"></i><i class="loop r"></i><i class="knot"></i></div>
+        </div>
+      </div>
+      <button class="btn rv" id="giftBtn" style="--d:1s">Unwrap your gift</button>
+    </div>
+  </section>
+
+  <!-- Scene 4: the heartfelt letter -->
+  <section class="scene" aria-label="The heartfelt letter">
+    <div class="wrap">
+      <article class="paper" id="paper">
+        <div class="orn"><span></span>♡<span></span></div>
+        <p id="letterText"></p>
+      </article>
+      <div class="actions">
+        <button class="link" id="skipBtn">Skip typing</button>
+        <button class="btn" id="letterNext">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 5: the grand finale -->
+  <section class="scene" aria-label="The birthday finale">
+    <div class="wrap">
+      <div class="cake-wrap" id="cakeWrap">
+        <div class="cake-glow"></div>
+        <svg id="cake" viewBox="0 52 300 232" role="img" aria-label="An ivory birthday cake with champagne-gold decorations and lit candles">
+          <defs>
+            <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b98f3f"/><stop offset=".5" stop-color="#efdca4"/><stop offset="1" stop-color="#b98f3f"/></linearGradient>
+            <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f4ecd9"/></linearGradient>
+            <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#eadfc6"/><stop offset=".35" stop-color="#fffdf8"/><stop offset=".7" stop-color="#fbf5e6"/><stop offset="1" stop-color="#e6dabf"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="150" cy="266" rx="136" ry="13" fill="url(#gold)"/>
+          <ellipse cx="150" cy="262" rx="130" ry="10" fill="#fbf4e2"/>
+          <rect x="38" y="198" width="224" height="64" rx="10" fill="url(#body)"/>
+          <rect x="38" y="226" width="224" height="4" fill="url(#gold)"/>
+          <rect x="78" y="138" width="144" height="62" rx="10" fill="url(#body)"/>
+          <rect x="78" y="166" width="144" height="4" fill="url(#gold)"/>
+          <g id="drips"></g>
+          <g id="pearls"></g>
+          <g id="candles"></g>
+        </svg>
+      </div>
+      <div class="stack" id="stack">
+        <div class="wish">
+          <h2>Make a wish! 🎂</h2>
+          <button class="btn" id="blowBtn">Blow out the candles</button>
+        </div>
+        <div class="final">
+          <p>Wishing you a beautiful year ahead, filled with happiness, good health, peace and countless reasons to smile. Happy Birthday! 🤍</p>
+          <button class="psst" id="psstBtn"><span class="pw"><i class="pstar"></i></span><span>Psst... there's one more thing.</span></button>
+          <button class="link" id="againBtn">Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 6: the hidden secret message -->
+  <section class="scene" aria-label="A secret message">
+    <div class="wrap">
+      <article class="paper" id="secretPaper">
+        <div class="orn"><span></span>✦<span></span></div>
+        <p id="secretText"></p>
+      </article>
+      <div class="actions">
+        <button class="link" id="secretSkip">Skip typing</button>
+        <button class="btn" id="secretNext">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 7: seven little reasons -->
+  <section class="scene" aria-label="Seven little reasons">
+    <div class="wrap">
+      <p class="kicker">Seven little stars, seven little reasons...</p>
+      <div class="sky7" id="sky7"><svg class="lines" id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="reason" id="reason" aria-live="polite"></div>
+      <div class="actions">
+        <p class="hint7" id="hint7">Tap a star to discover one</p>
+        <button class="btn" id="reasonsNext">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 8: make a wish -->
+  <section class="scene night" aria-label="Make a wish">
+    <div class="sky" id="nightSky" aria-hidden="true"></div>
+    <div class="wrap" id="wishWrap">
+      <div class="swap"><h2 class="a">Every birthday deserves a wish...</h2><h2 class="b">May this year bring you everything your heart wishes for.</h2></div>
+      <div class="wwrap" id="wwrap"><button class="wstar" id="wishStar" aria-label="Tap the star and make a silent wish"></button></div>
+      <div class="swap"><p class="hint7 a">Tap the star and make a silent wish.</p><button class="link b" id="againBtn2">Start again</button></div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="progress" aria-label="Progress through the surprise"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></nav>
+
+<script src="script.js"></script>
+</body>
+</html>
