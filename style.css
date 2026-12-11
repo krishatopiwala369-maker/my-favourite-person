@@ -213,3 +213,22 @@ body::before{content:"";position:fixed;inset:-20%;pointer-events:none;
 .wwrap.glow .wstar,.wwrap.fly .wstar{animation:none}
 .wwrap.fly{filter:drop-shadow(0 0 30px #fff4c8);transition:transform 3.4s cubic-bezier(.35,.1,.25,1);transform:translate(0,var(--dy)) scale(.22) rotate(220deg)}
 .wwrap.fly::before{display:none}
+/* Creator bookmark */
+.creator-bookmark {
+  text-align: center;
+  padding: 24px 15px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #b49a70;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  background: #fffdf9;
+}
+
+.creator-bookmark span:last-child {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #c5a875;
+}
